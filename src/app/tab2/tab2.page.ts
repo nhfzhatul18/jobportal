@@ -19,8 +19,8 @@ export class Tab2Page {
   alamat = "";
   nohp = "";
   email = "";
-  jk = "Perempuan";
-  pendidikan = "SMA";
+  jk = "";
+  pendidikan = "";
 
   // ===== LOWONGAN (DINAMIS) =====
   posisi_lamaran = "";
@@ -53,6 +53,7 @@ export class Tab2Page {
   }
 
   async submitForm() {
+    (document.activeElement as HTMLElement)?.blur();
 
     if (!this.nama || !this.alamat || !this.nohp || !this.email || !this.cvFile) {
       alert("Semua field harus diisi dan CV harus diupload!");
@@ -64,16 +65,20 @@ export class Tab2Page {
     formData.append("alamat", this.alamat);
     formData.append("nohp", this.nohp);
     formData.append("email", this.email);
-    formData.append("jenis_kelamin", this.jk);
+    formData.append("jk", this.jk);
     formData.append("pendidikan", this.pendidikan);
     formData.append("posisi_lamaran", this.posisi_lamaran);
 
     formData.append("cv", this.cvFile, this.cvFile.name);
 
-    const res = await fetch("http://localhost/api/action.php", {
-      method: "POST",
-      body: formData,
-    });
+    const res = await fetch(
+  "https://fizha.perangkatlunak.my.id/api/action.php",
+  {
+    method: "POST",
+    body: formData,
+  }
+);
+
 
     const data = await res.json();
 

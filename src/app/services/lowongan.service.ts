@@ -5,7 +5,7 @@ import { Injectable } from '@angular/core';
 })
 export class LowonganService {
 
-  private lowonganDipilih: any = null;
+lowonganDipilih: any = null;
 
   setLowongan(data: any) {
     this.lowonganDipilih = data;

@@ -16,7 +16,7 @@ export class Tab1Page {
   ) {}
 
   lamar(lowongan: any) {
-    this.lowonganService.setLowongan(lowongan);
-    this.router.navigate(['/tabs/tab2']);
-  }
+  this.lowonganService.setLowongan(lowongan);
+  this.router.navigate(['tab2']);
+}
 }
